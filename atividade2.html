@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Simulador Poupança</title>
+</head>
+<body>
+  <h2>Simulador de Rendimento de Poupança</h2>
+  <label>Capital Inicial (R$): <input type="number" id="capital"></label><br><br>
+  <label>Taxa de Juros Mensal (%): <input type="number" id="juros"></label><br><br>
+  <label>Período (meses): <input type="number" id="tempo"></label><br><br>
+  <button onclick="simular()">Simular Rendimento</button>
+
+  <h3>Resultado:</h3>
+  <p id="res"></p>
+
+  <script>
+    function simular() {
+      let C = Number(document.getElementById("capital").value);
+      let i = Number(document.getElementById("juros").value) / 100;
+      let t = Number(document.getElementById("tempo").value);
+
+      let M = C * Math.pow((1 + i), t);
+      let juros = M - C;
+
+      document.getElementById("res").innerHTML =
+        `Após ${t} meses, seu investimento resultará em:<br>` +
+        `Montante Final: R$ ${M.toFixed(2)}<br>` +
+        `Total de Juros Ganhos: R$ ${juros.toFixed(2)}`;
+    }
+  </script>
+</body>
+</html>
